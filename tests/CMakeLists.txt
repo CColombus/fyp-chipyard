@@ -85,6 +85,8 @@ add_executable(gcd gcd.c)
 add_executable(hello hello.c)
 add_executable(mt-hello mt-hello.c)
 add_executable(symmetric symmetric.c)
+add_executable(test-accelerator test-accelerator.c)
+add_executable(test-accum test-accum.c)
 
 #################################
 # Disassembly

@@ -1,6 +1,7 @@
 package chipyard
 
 import org.chipsalliance.cde.config.{Config}
+import testaccelerator.WithTestAccelerator
 
 // ------------------------------
 // Configs with RoCC Accelerators
@@ -70,4 +71,11 @@ class ReRoCCManyGemminiConfig extends Config(
 class ZstdCompressorRocketConfig extends Config(
   new compressacc.WithZstdCompressor ++
   new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.AbstractConfig)
+
+class TestAcceleratorRocketConfig extends Config(
+  new testaccelerator.WithTestAccelerator ++                          // use your custom accelerator
+  new freechips.rocketchip.subsystem.WithoutTLMonitors ++
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  // new chipyard.config.WithSystemBusWidth(128) ++
   new chipyard.config.AbstractConfig)
